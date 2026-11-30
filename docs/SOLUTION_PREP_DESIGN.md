@@ -640,9 +640,21 @@ result, every attempt's outcome).
 latched subgoals, liquid tolerances, < 1 % undissolved, penetration ≤ 1 mm, full substep audit, two
 clear looks at the stop, replay gate.
 
-**Not yet compatible with `vla_bc.py`.** Its `scrape_v2` loader expects 14-D actions and the
-`scrape_v2` schema; it needs a `solution_prep_v3` branch (17-D actions, 4 cameras incl. the
-96×160 inspect crop, done vector of 4).
+**BC loader** (2026-11-30): `chemlab_rl/solution_vla_data.py` + `scripts/train_solution_vla_bc.py`,
+siblings of the vial pair (`vla_bc.py`'s `scrape_v2` path is left unchanged).
+- Reads the shard directory; verifies every shard's sha256 and the replay result. The dataset
+  identity is the sha256 of `manifest.json`.
+- State (15) = measured joints/grippers + plunger stroke; actions (17) = joint/gripper targets +
+  shake command; cameras: `top1`, `left_wrist`, `right_wrist` (64²), `inspect` (96×160) →
+  `observation.images.camera1..4`.
+- Default split: one held-out demo per syringe size (trajectory hold-out); `--split-json`
+  overrides it.
+- Same SmolVLA loading (lerobot 0.7.0, pinned `smolvla_base`), held-out flow loss, checkpoint
+  round-trip and resume as the vial trainer. `--prepare-only` writes `data_manifest.json` /
+  `dataset_audit.json` without the model.
+- `make_inference_batch` takes `SolutionPrepEnv(images=True, image_size=64).observe()` directly
+  (tested).
+- Tests: `tests/test_solution_vla_data.py` (6, on the pilot shards).
 
 ### Pilot result (30 demos, 2026-11-30)
 
