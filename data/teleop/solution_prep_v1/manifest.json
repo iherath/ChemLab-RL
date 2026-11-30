@@ -1,0 +1,1490 @@
+{
+ "schema": "solution_prep_shards_v1",
+ "task_id": "solution_prep_v1",
+ "file_byte_limit": 99614720,
+ "episodes": [
+  {
+   "episode": "demo_000",
+   "path": "shards/demo_000.hdf5",
+   "bytes": 45724608,
+   "sha256": "a0e03108b26a3779f6dc2252afdd615c54a364227232aaccb249e3407e172cca",
+   "split": "train",
+   "attempt": 5,
+   "seed": 1005,
+   "syringe": "5mL",
+   "solid_id": 1,
+   "solid_g": 0.1696,
+   "steps": 2185,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "episode": "demo_001",
+   "path": "shards/demo_001.hdf5",
+   "bytes": 61908169,
+   "sha256": "0061220b3bd6b0f2a17c491350fbde9a88517a3b0c49b9030c3beaff5a404da3",
+   "split": "train",
+   "attempt": 1,
+   "seed": 1001,
+   "syringe": "3mL",
+   "solid_id": 0,
+   "solid_g": 0.1428,
+   "steps": 2870,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "episode": "demo_002",
+   "path": "shards/demo_002.hdf5",
+   "bytes": 80841302,
+   "sha256": "fc78a52f149f495874391dc829fa69db10cc0941ad742bde4909d9fc1beefb82",
+   "split": "train",
+   "attempt": 0,
+   "seed": 1000,
+   "syringe": "1mL",
+   "solid_id": 0,
+   "solid_g": 0.2296,
+   "steps": 3719,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "episode": "demo_003",
+   "path": "shards/demo_003.hdf5",
+   "bytes": 45830687,
+   "sha256": "54efe99ddc14781c27a1375b258c9af79fb63f1d1ff64257dbb87a56fe2844f2",
+   "split": "train",
+   "attempt": 13,
+   "seed": 1013,
+   "syringe": "3mL",
+   "solid_id": 4,
+   "solid_g": 0.2246,
+   "steps": 2172,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "episode": "demo_004",
+   "path": "shards/demo_004.hdf5",
+   "bytes": 57059330,
+   "sha256": "9e6703e56111654de7b9a2a659f662669ac798f4aebb038b70098eb1010bbd0e",
+   "split": "train",
+   "attempt": 4,
+   "seed": 1004,
+   "syringe": "3mL",
+   "solid_id": 1,
+   "solid_g": 0.2192,
+   "steps": 2661,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "episode": "demo_005",
+   "path": "shards/demo_005.hdf5",
+   "bytes": 54606885,
+   "sha256": "0e9ad43d4a650cc47bd31d690baf93bfef5dd06c01bf485d75967f437c0c88e2",
+   "split": "train",
+   "attempt": 17,
+   "seed": 1017,
+   "syringe": "5mL",
+   "solid_id": 0,
+   "solid_g": 0.1931,
+   "steps": 2528,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "episode": "demo_006",
+   "path": "shards/demo_006.hdf5",
+   "bytes": 78924300,
+   "sha256": "026fefd9bf714c1f24f56466bcd531f9935fc08aa35269602dabced1c092bbf2",
+   "split": "train",
+   "attempt": 15,
+   "seed": 1015,
+   "syringe": "1mL",
+   "solid_id": 0,
+   "solid_g": 0.0642,
+   "steps": 3627,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "episode": "demo_007",
+   "path": "shards/demo_007.hdf5",
+   "bytes": 56442018,
+   "sha256": "8da22ad7437ae4a5df8fc44c5798b5e5acc82c641fbee3fef6d6052cedcd00b4",
+   "split": "train",
+   "attempt": 19,
+   "seed": 1019,
+   "syringe": "3mL",
+   "solid_id": 1,
+   "solid_g": 0.2342,
+   "steps": 2648,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "episode": "demo_008",
+   "path": "shards/demo_008.hdf5",
+   "bytes": 40536796,
+   "sha256": "22953250634a73526677463b958e765c46128063edf2a6e529969f325dea468d",
+   "split": "train",
+   "attempt": 29,
+   "seed": 1029,
+   "syringe": "5mL",
+   "solid_id": 4,
+   "solid_g": 0.0805,
+   "steps": 1923,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "episode": "demo_009",
+   "path": "shards/demo_009.hdf5",
+   "bytes": 73630646,
+   "sha256": "64d2033b8458de589d197e84b665d52f41992568e4e1fa4eacd6b967c2b4d743",
+   "split": "train",
+   "attempt": 18,
+   "seed": 1018,
+   "syringe": "1mL",
+   "solid_id": 1,
+   "solid_g": 0.1232,
+   "steps": 3395,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "episode": "demo_010",
+   "path": "shards/demo_010.hdf5",
+   "bytes": 54026686,
+   "sha256": "0766ba711a13227540eb1e364ae7bf424f2b579f42d50af105dd5aeabf9802e1",
+   "split": "train",
+   "attempt": 32,
+   "seed": 1032,
+   "syringe": "5mL",
+   "solid_id": 0,
+   "solid_g": 0.1371,
+   "steps": 2554,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "episode": "demo_011",
+   "path": "shards/demo_011.hdf5",
+   "bytes": 54978904,
+   "sha256": "f31c443edd1d1913a78a416182b708ea8585cece2be0158e3fb113ffd9d28a89",
+   "split": "train",
+   "attempt": 34,
+   "seed": 1034,
+   "syringe": "3mL",
+   "solid_id": 1,
+   "solid_g": 0.0827,
+   "steps": 2579,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "episode": "demo_012",
+   "path": "shards/demo_012.hdf5",
+   "bytes": 77830606,
+   "sha256": "459f7292a7d067ca36125b60d5a00f19188a75389f238d91c5fda5fd561b829e",
+   "split": "train",
+   "attempt": 30,
+   "seed": 1030,
+   "syringe": "1mL",
+   "solid_id": 0,
+   "solid_g": 0.2469,
+   "steps": 3575,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "episode": "demo_013",
+   "path": "shards/demo_013.hdf5",
+   "bytes": 75918473,
+   "sha256": "072bcc77c793421e51f55210807c467ae15c0b5749942d7f05ec7c704646ed32",
+   "split": "train",
+   "attempt": 33,
+   "seed": 1033,
+   "syringe": "1mL",
+   "solid_id": 1,
+   "solid_g": 0.1958,
+   "steps": 3481,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "episode": "demo_014",
+   "path": "shards/demo_014.hdf5",
+   "bytes": 51052426,
+   "sha256": "24fb102b89aa42212f4a66ae5038a4a7e6af8cd945511b03014b42f2c16091ca",
+   "split": "train",
+   "attempt": 37,
+   "seed": 1037,
+   "syringe": "3mL",
+   "solid_id": 2,
+   "solid_g": 0.115,
+   "steps": 2422,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "episode": "demo_015",
+   "path": "shards/demo_015.hdf5",
+   "bytes": 69349387,
+   "sha256": "23ddb50fea74f70287b31a9667cf895be3c0e791061e62ddcd9d9f60b58eb718",
+   "split": "train",
+   "attempt": 36,
+   "seed": 1036,
+   "syringe": "1mL",
+   "solid_id": 2,
+   "solid_g": 0.1901,
+   "steps": 3216,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "episode": "demo_016",
+   "path": "shards/demo_016.hdf5",
+   "bytes": 48273016,
+   "sha256": "650e910875dfc36c45166a7332acae0ebc707b00de5396625fc22ebcfd4aab28",
+   "split": "train",
+   "attempt": 40,
+   "seed": 1040,
+   "syringe": "3mL",
+   "solid_id": 3,
+   "solid_g": 0.1097,
+   "steps": 2260,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "episode": "demo_017",
+   "path": "shards/demo_017.hdf5",
+   "bytes": 67609588,
+   "sha256": "630fbabcd45acf82e56c57161bbf55292f5c3bff617641edd152d7b505a111ad",
+   "split": "train",
+   "attempt": 39,
+   "seed": 1039,
+   "syringe": "1mL",
+   "solid_id": 3,
+   "solid_g": 0.1961,
+   "steps": 3123,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "episode": "demo_018",
+   "path": "shards/demo_018.hdf5",
+   "bytes": 47041405,
+   "sha256": "9c2fd2b2626f201e9e9ba417797a456ca7435ae1f4dd87b8b043cc0379b49dd0",
+   "split": "train",
+   "attempt": 43,
+   "seed": 1043,
+   "syringe": "3mL",
+   "solid_id": 4,
+   "solid_g": 0.0833,
+   "steps": 2228,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "episode": "demo_019",
+   "path": "shards/demo_019.hdf5",
+   "bytes": 64844869,
+   "sha256": "6caf5b57bb0bd7ce8eac98d65ab19b66c033277c68bc7e051f0734710a5a71a2",
+   "split": "train",
+   "attempt": 42,
+   "seed": 1042,
+   "syringe": "1mL",
+   "solid_id": 4,
+   "solid_g": 0.0987,
+   "steps": 2998,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "episode": "demo_020",
+   "path": "shards/demo_020.hdf5",
+   "bytes": 41721087,
+   "sha256": "be09b0e073e93994b293ac4a3d3d3f893bcf24b86b25f519483ca14335a1d23d",
+   "split": "train",
+   "attempt": 41,
+   "seed": 1041,
+   "syringe": "5mL",
+   "solid_id": 3,
+   "solid_g": 0.2128,
+   "steps": 1980,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "episode": "demo_021",
+   "path": "shards/demo_021.hdf5",
+   "bytes": 51329698,
+   "sha256": "9eb6cce3a56de3ddbca570e8aec6d5cf5127d921863936e0813b02a165e01849",
+   "split": "train",
+   "attempt": 47,
+   "seed": 1047,
+   "syringe": "5mL",
+   "solid_id": 0,
+   "solid_g": 0.122,
+   "steps": 2433,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "episode": "demo_022",
+   "path": "shards/demo_022.hdf5",
+   "bytes": 61076877,
+   "sha256": "b91b995e04c35373c5ef41351226888b04b42e485cbb4b08cdb402c3403e1fe2",
+   "split": "train",
+   "attempt": 46,
+   "seed": 1046,
+   "syringe": "3mL",
+   "solid_id": 0,
+   "solid_g": 0.0995,
+   "steps": 2849,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "episode": "demo_023",
+   "path": "shards/demo_023.hdf5",
+   "bytes": 54056325,
+   "sha256": "fe49fe773e8ddd3511cfbfbaafd6c82ebe1f975ea1974d165d3e67e228d2625f",
+   "split": "train",
+   "attempt": 49,
+   "seed": 1049,
+   "syringe": "3mL",
+   "solid_id": 1,
+   "solid_g": 0.0946,
+   "steps": 2530,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "episode": "demo_024",
+   "path": "shards/demo_024.hdf5",
+   "bytes": 42364181,
+   "sha256": "0033216d4f43d48095bae2fdcb91ecd7470d8e658f71d62ce7a71d0b2b717079",
+   "split": "train",
+   "attempt": 53,
+   "seed": 1053,
+   "syringe": "5mL",
+   "solid_id": 2,
+   "solid_g": 0.1393,
+   "steps": 2006,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "episode": "demo_025",
+   "path": "shards/demo_025.hdf5",
+   "bytes": 74607420,
+   "sha256": "2ec211683955b99f628387cd12bb4c407a9e16cc3d8ba0fb972609038d85c0ee",
+   "split": "train",
+   "attempt": 48,
+   "seed": 1048,
+   "syringe": "1mL",
+   "solid_id": 1,
+   "solid_g": 0.1052,
+   "steps": 3428,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "episode": "demo_026",
+   "path": "shards/demo_026.hdf5",
+   "bytes": 70395023,
+   "sha256": "e7c6d7fc7633c2410d455d25e2f296a28955f0c9c9682379a8a930ad0e248db0",
+   "split": "train",
+   "attempt": 51,
+   "seed": 1051,
+   "syringe": "1mL",
+   "solid_id": 2,
+   "solid_g": 0.15,
+   "steps": 3260,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "episode": "demo_027",
+   "path": "shards/demo_027.hdf5",
+   "bytes": 40972044,
+   "sha256": "77dbd957b19bdf1363df9564698985e06c1035d1d1a869551f2b84677a8db70c",
+   "split": "train",
+   "attempt": 56,
+   "seed": 1056,
+   "syringe": "5mL",
+   "solid_id": 3,
+   "solid_g": 0.1176,
+   "steps": 1959,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "episode": "demo_028",
+   "path": "shards/demo_028.hdf5",
+   "bytes": 49161666,
+   "sha256": "8cf4caf59883294c17a312a4d93ce8499cd00e71a0156b64020e180d048b9b71",
+   "split": "train",
+   "attempt": 55,
+   "seed": 1055,
+   "syringe": "3mL",
+   "solid_id": 3,
+   "solid_g": 0.1819,
+   "steps": 2316,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "episode": "demo_029",
+   "path": "shards/demo_029.hdf5",
+   "bytes": 46741298,
+   "sha256": "ddb35a0e4359f7882eaedec8d13c89c9d7a049c0179f5c9ea88052d6b0c89783",
+   "split": "train",
+   "attempt": 58,
+   "seed": 1058,
+   "syringe": "3mL",
+   "solid_id": 4,
+   "solid_g": 0.074,
+   "steps": 2210,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  }
+ ],
+ "attempts": [
+  {
+   "spec": {
+    "attempt": 7,
+    "seed": 1007,
+    "syringe": "3mL",
+    "solid_id": 2,
+    "solid_g": 0.085
+   },
+   "outcome": "env_terminated[screw_cap]: forbidden contact: left_grip_right_coupler#53|syringe_thumb, 0.060 mm",
+   "success": false,
+   "steps": 1493,
+   "seconds": 202.1
+  },
+  {
+   "spec": {
+    "attempt": 8,
+    "seed": 1008,
+    "syringe": "5mL",
+    "solid_id": 2,
+    "solid_g": 0.1049
+   },
+   "outcome": "env_terminated[screw_cap]: forbidden contact: left_grip_right_coupler#53|syringe_thumb, 0.194 mm",
+   "success": false,
+   "steps": 1125,
+   "seconds": 154.4
+  },
+  {
+   "spec": {
+    "attempt": 2,
+    "seed": 1002,
+    "syringe": "5mL",
+    "solid_id": 0,
+    "solid_g": 0.1509
+   },
+   "outcome": "env_terminated[put_back]: forbidden contact: left_grip_left_pad1|vial_clamp_pad_0, 0.052 mm",
+   "success": false,
+   "steps": 2510,
+   "seconds": 521.4
+  },
+  {
+   "spec": {
+    "attempt": 6,
+    "seed": 1006,
+    "syringe": "1mL",
+    "solid_id": 2,
+    "solid_g": 0.1767
+   },
+   "outcome": "env_terminated[put_back]: forbidden contact: left_grip_right_pad1|vial_clamp_pad_1, 0.052 mm",
+   "success": false,
+   "steps": 3197,
+   "seconds": 531.1
+  },
+  {
+   "spec": {
+    "attempt": 3,
+    "seed": 1003,
+    "syringe": "1mL",
+    "solid_id": 1,
+    "solid_g": 0.1321
+   },
+   "outcome": "env_terminated[put_back]: forbidden contact: left_grip_wrist_mount|syringe_thumb, 0.051 mm",
+   "success": false,
+   "steps": 3348,
+   "seconds": 576.3
+  },
+  {
+   "spec": {
+    "attempt": 5,
+    "seed": 1005,
+    "syringe": "5mL",
+    "solid_id": 1,
+    "solid_g": 0.1696
+   },
+   "outcome": "success",
+   "success": true,
+   "steps": 2185,
+   "seconds": 634.0,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "spec": {
+    "attempt": 11,
+    "seed": 1011,
+    "syringe": "5mL",
+    "solid_id": 3,
+    "solid_g": 0.1432
+   },
+   "outcome": "skill_failed[screw_cap]: left move blocked: left can't reach: off by 4 mm, 1 deg (to [-0.299, -0.119, 1.063])",
+   "success": false,
+   "steps": 948,
+   "seconds": 130.9
+  },
+  {
+   "spec": {
+    "attempt": 9,
+    "seed": 1009,
+    "syringe": "1mL",
+    "solid_id": 3,
+    "solid_g": 0.0726
+   },
+   "outcome": "env_terminated[put_back]: forbidden contact: left_grip_wrist_mount|syringe_thumb, 0.076 mm",
+   "success": false,
+   "steps": 3024,
+   "seconds": 398.6
+  },
+  {
+   "spec": {
+    "attempt": 10,
+    "seed": 1010,
+    "syringe": "3mL",
+    "solid_id": 3,
+    "solid_g": 0.1983
+   },
+   "outcome": "env_terminated[put_back]: forbidden contact: left_grip_wrist_mount|syringe_thumb, 0.054 mm",
+   "success": false,
+   "steps": 2248,
+   "seconds": 300.3
+  },
+  {
+   "spec": {
+    "attempt": 12,
+    "seed": 1012,
+    "syringe": "1mL",
+    "solid_id": 4,
+    "solid_g": 0.0806
+   },
+   "outcome": "env_terminated[screw_cap]: forbidden contact: left_grip_right_coupler#53|syringe_thumb, 0.097 mm",
+   "success": false,
+   "steps": 2322,
+   "seconds": 275.5
+  },
+  {
+   "spec": {
+    "attempt": 1,
+    "seed": 1001,
+    "syringe": "3mL",
+    "solid_id": 0,
+    "solid_g": 0.1428
+   },
+   "outcome": "success",
+   "success": true,
+   "steps": 2870,
+   "seconds": 874.9,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "spec": {
+    "attempt": 0,
+    "seed": 1000,
+    "syringe": "1mL",
+    "solid_id": 0,
+    "solid_g": 0.2296
+   },
+   "outcome": "success",
+   "success": true,
+   "steps": 3719,
+   "seconds": 919.8,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "spec": {
+    "attempt": 14,
+    "seed": 1014,
+    "syringe": "5mL",
+    "solid_id": 4,
+    "solid_g": 0.0823
+   },
+   "outcome": "env_terminated[put_back]: forbidden contact: left_grip_wrist_mount|syringe_thumb, 0.063 mm",
+   "success": false,
+   "steps": 1721,
+   "seconds": 258.0
+  },
+  {
+   "spec": {
+    "attempt": 13,
+    "seed": 1013,
+    "syringe": "3mL",
+    "solid_id": 4,
+    "solid_g": 0.2246
+   },
+   "outcome": "success",
+   "success": true,
+   "steps": 2172,
+   "seconds": 402.4,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "spec": {
+    "attempt": 16,
+    "seed": 1016,
+    "syringe": "3mL",
+    "solid_id": 0,
+    "solid_g": 0.1986
+   },
+   "outcome": "env_terminated[put_back]: forbidden contact: left_grip_wrist_mount|syringe_thumb, 0.052 mm",
+   "success": false,
+   "steps": 2819,
+   "seconds": 436.8
+  },
+  {
+   "spec": {
+    "attempt": 4,
+    "seed": 1004,
+    "syringe": "3mL",
+    "solid_id": 1,
+    "solid_g": 0.2192
+   },
+   "outcome": "success",
+   "success": true,
+   "steps": 2661,
+   "seconds": 1261.6,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "spec": {
+    "attempt": 20,
+    "seed": 1020,
+    "syringe": "5mL",
+    "solid_id": 1,
+    "solid_g": 0.2363
+   },
+   "outcome": "skill_failed[dissolve_by_sight]: solid still visible after 150 s of shaking (score 9)",
+   "success": false,
+   "steps": 2824,
+   "seconds": 374.5
+  },
+  {
+   "spec": {
+    "attempt": 22,
+    "seed": 1022,
+    "syringe": "3mL",
+    "solid_id": 2,
+    "solid_g": 0.2094
+   },
+   "outcome": "env_terminated[screw_cap]: forbidden contact: left_grip_right_driver#51|syringe_thumb, 0.133 mm",
+   "success": false,
+   "steps": 1481,
+   "seconds": 154.8
+  },
+  {
+   "spec": {
+    "attempt": 21,
+    "seed": 1021,
+    "syringe": "1mL",
+    "solid_id": 2,
+    "solid_g": 0.0848
+   },
+   "outcome": "env_terminated[put_back]: forbidden contact: left_grip_wrist_mount|syringe_thumb, 0.051 mm",
+   "success": false,
+   "steps": 3151,
+   "seconds": 384.9
+  },
+  {
+   "spec": {
+    "attempt": 17,
+    "seed": 1017,
+    "syringe": "5mL",
+    "solid_id": 0,
+    "solid_g": 0.1931
+   },
+   "outcome": "success",
+   "success": true,
+   "steps": 2528,
+   "seconds": 596.8,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "spec": {
+    "attempt": 15,
+    "seed": 1015,
+    "syringe": "1mL",
+    "solid_id": 0,
+    "solid_g": 0.0642
+   },
+   "outcome": "success",
+   "success": true,
+   "steps": 3627,
+   "seconds": 734.2,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "spec": {
+    "attempt": 19,
+    "seed": 1019,
+    "syringe": "3mL",
+    "solid_id": 1,
+    "solid_g": 0.2342
+   },
+   "outcome": "success",
+   "success": true,
+   "steps": 2648,
+   "seconds": 608.0,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "spec": {
+    "attempt": 26,
+    "seed": 1026,
+    "syringe": "5mL",
+    "solid_id": 3,
+    "solid_g": 0.0818
+   },
+   "outcome": "env_terminated[screw_cap]: forbidden contact: left_grip_right_coupler#53|syringe_thumb, 0.131 mm",
+   "success": false,
+   "steps": 1135,
+   "seconds": 120.2
+  },
+  {
+   "spec": {
+    "attempt": 23,
+    "seed": 1023,
+    "syringe": "5mL",
+    "solid_id": 2,
+    "solid_g": 0.165
+   },
+   "outcome": "env_terminated[put_back]: forbidden contact: left_grip_right_coupler#53|syringe_flange, 0.051 mm",
+   "success": false,
+   "steps": 1969,
+   "seconds": 342.4
+  },
+  {
+   "spec": {
+    "attempt": 24,
+    "seed": 1024,
+    "syringe": "1mL",
+    "solid_id": 3,
+    "solid_g": 0.1565
+   },
+   "outcome": "env_terminated[put_back]: forbidden contact: left_grip_wrist_mount|syringe_thumb, 0.055 mm",
+   "success": false,
+   "steps": 3096,
+   "seconds": 373.2
+  },
+  {
+   "spec": {
+    "attempt": 27,
+    "seed": 1027,
+    "syringe": "1mL",
+    "solid_id": 4,
+    "solid_g": 0.091
+   },
+   "outcome": "env_terminated[screw_cap]: forbidden contact: left_grip_right_coupler#53|syringe_thumb, 0.122 mm",
+   "success": false,
+   "steps": 2323,
+   "seconds": 260.9
+  },
+  {
+   "spec": {
+    "attempt": 28,
+    "seed": 1028,
+    "syringe": "3mL",
+    "solid_id": 4,
+    "solid_g": 0.1089
+   },
+   "outcome": "env_terminated[put_back]: forbidden contact: left_grip_wrist_mount|syringe_thumb, 0.057 mm",
+   "success": false,
+   "steps": 2217,
+   "seconds": 270.0
+  },
+  {
+   "spec": {
+    "attempt": 25,
+    "seed": 1025,
+    "syringe": "3mL",
+    "solid_id": 3,
+    "solid_g": 0.1645
+   },
+   "outcome": "env_terminated[put_back]: forbidden contact: left_grip_right_coupler#53|syringe_thumb, 0.086 mm",
+   "success": false,
+   "steps": 2224,
+   "seconds": 415.5
+  },
+  {
+   "spec": {
+    "attempt": 29,
+    "seed": 1029,
+    "syringe": "5mL",
+    "solid_id": 4,
+    "solid_g": 0.0805
+   },
+   "outcome": "success",
+   "success": true,
+   "steps": 1923,
+   "seconds": 335.5,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "spec": {
+    "attempt": 31,
+    "seed": 1031,
+    "syringe": "3mL",
+    "solid_id": 0,
+    "solid_g": 0.1171
+   },
+   "outcome": "env_terminated[put_back]: forbidden contact: left_grip_right_pad1|vial_clamp_pad_1, 0.050 mm",
+   "success": false,
+   "steps": 2849,
+   "seconds": 380.5
+  },
+  {
+   "spec": {
+    "attempt": 18,
+    "seed": 1018,
+    "syringe": "1mL",
+    "solid_id": 1,
+    "solid_g": 0.1232
+   },
+   "outcome": "success",
+   "success": true,
+   "steps": 3395,
+   "seconds": 1119.1,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "spec": {
+    "attempt": 35,
+    "seed": 1035,
+    "syringe": "5mL",
+    "solid_id": 1,
+    "solid_g": 0.233
+   },
+   "outcome": "env_terminated[put_back]: forbidden contact: left_grip_wrist_mount|syringe_thumb, 0.051 mm",
+   "success": false,
+   "steps": 2185,
+   "seconds": 305.7
+  },
+  {
+   "spec": {
+    "attempt": 38,
+    "seed": 1038,
+    "syringe": "5mL",
+    "solid_id": 2,
+    "solid_g": 0.0686
+   },
+   "outcome": "env_terminated[put_back]: forbidden contact: left_grip_wrist_mount|syringe_thumb, 0.052 mm",
+   "success": false,
+   "steps": 1904,
+   "seconds": 226.4
+  },
+  {
+   "spec": {
+    "attempt": 32,
+    "seed": 1032,
+    "syringe": "5mL",
+    "solid_id": 0,
+    "solid_g": 0.1371
+   },
+   "outcome": "success",
+   "success": true,
+   "steps": 2554,
+   "seconds": 560.8,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "spec": {
+    "attempt": 34,
+    "seed": 1034,
+    "syringe": "3mL",
+    "solid_id": 1,
+    "solid_g": 0.0827
+   },
+   "outcome": "success",
+   "success": true,
+   "steps": 2579,
+   "seconds": 479.6,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "spec": {
+    "attempt": 30,
+    "seed": 1030,
+    "syringe": "1mL",
+    "solid_id": 0,
+    "solid_g": 0.2469
+   },
+   "outcome": "success",
+   "success": true,
+   "steps": 3575,
+   "seconds": 716.1,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "spec": {
+    "attempt": 33,
+    "seed": 1033,
+    "syringe": "1mL",
+    "solid_id": 1,
+    "solid_g": 0.1958
+   },
+   "outcome": "success",
+   "success": true,
+   "steps": 3481,
+   "seconds": 631.3,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "spec": {
+    "attempt": 37,
+    "seed": 1037,
+    "syringe": "3mL",
+    "solid_id": 2,
+    "solid_g": 0.115
+   },
+   "outcome": "success",
+   "success": true,
+   "steps": 2422,
+   "seconds": 401.4,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "spec": {
+    "attempt": 36,
+    "seed": 1036,
+    "syringe": "1mL",
+    "solid_id": 2,
+    "solid_g": 0.1901
+   },
+   "outcome": "success",
+   "success": true,
+   "steps": 3216,
+   "seconds": 534.7,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "spec": {
+    "attempt": 44,
+    "seed": 1044,
+    "syringe": "5mL",
+    "solid_id": 4,
+    "solid_g": 0.1958
+   },
+   "outcome": "env_terminated[screw_cap]: forbidden contact: left_grip_right_coupler#53|syringe_thumb, 0.214 mm",
+   "success": false,
+   "steps": 1098,
+   "seconds": 120.0
+  },
+  {
+   "spec": {
+    "attempt": 40,
+    "seed": 1040,
+    "syringe": "3mL",
+    "solid_id": 3,
+    "solid_g": 0.1097
+   },
+   "outcome": "success",
+   "success": true,
+   "steps": 2260,
+   "seconds": 401.1,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "spec": {
+    "attempt": 39,
+    "seed": 1039,
+    "syringe": "1mL",
+    "solid_id": 3,
+    "solid_g": 0.1961
+   },
+   "outcome": "success",
+   "success": true,
+   "steps": 3123,
+   "seconds": 504.9,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "spec": {
+    "attempt": 43,
+    "seed": 1043,
+    "syringe": "3mL",
+    "solid_id": 4,
+    "solid_g": 0.0833
+   },
+   "outcome": "success",
+   "success": true,
+   "steps": 2228,
+   "seconds": 383.3,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "spec": {
+    "attempt": 42,
+    "seed": 1042,
+    "syringe": "1mL",
+    "solid_id": 4,
+    "solid_g": 0.0987
+   },
+   "outcome": "success",
+   "success": true,
+   "steps": 2998,
+   "seconds": 471.1,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "spec": {
+    "attempt": 45,
+    "seed": 1045,
+    "syringe": "1mL",
+    "solid_id": 0,
+    "solid_g": 0.1508
+   },
+   "outcome": "env_terminated[put_back]: forbidden contact: left_grip_right_pad1|vial_clamp_pad_1, 0.050 mm",
+   "success": false,
+   "steps": 3001,
+   "seconds": 352.1
+  },
+  {
+   "spec": {
+    "attempt": 41,
+    "seed": 1041,
+    "syringe": "5mL",
+    "solid_id": 3,
+    "solid_g": 0.2128
+   },
+   "outcome": "success",
+   "success": true,
+   "steps": 1980,
+   "seconds": 607.9,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "spec": {
+    "attempt": 52,
+    "seed": 1052,
+    "syringe": "3mL",
+    "solid_id": 2,
+    "solid_g": 0.2327
+   },
+   "outcome": "env_terminated[screw_cap]: forbidden contact: left_grip_right_coupler#53|syringe_thumb, 0.142 mm",
+   "success": false,
+   "steps": 1472,
+   "seconds": 149.2
+  },
+  {
+   "spec": {
+    "attempt": 50,
+    "seed": 1050,
+    "syringe": "5mL",
+    "solid_id": 1,
+    "solid_g": 0.101
+   },
+   "outcome": "env_terminated[put_back]: forbidden contact: left_grip_wrist_mount|syringe_thumb, 0.067 mm",
+   "success": false,
+   "steps": 2114,
+   "seconds": 277.3
+  },
+  {
+   "spec": {
+    "attempt": 47,
+    "seed": 1047,
+    "syringe": "5mL",
+    "solid_id": 0,
+    "solid_g": 0.122
+   },
+   "outcome": "success",
+   "success": true,
+   "steps": 2433,
+   "seconds": 491.3,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "spec": {
+    "attempt": 46,
+    "seed": 1046,
+    "syringe": "3mL",
+    "solid_id": 0,
+    "solid_g": 0.0995
+   },
+   "outcome": "success",
+   "success": true,
+   "steps": 2849,
+   "seconds": 572.6,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "spec": {
+    "attempt": 49,
+    "seed": 1049,
+    "syringe": "3mL",
+    "solid_id": 1,
+    "solid_g": 0.0946
+   },
+   "outcome": "success",
+   "success": true,
+   "steps": 2530,
+   "seconds": 485.4,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "spec": {
+    "attempt": 53,
+    "seed": 1053,
+    "syringe": "5mL",
+    "solid_id": 2,
+    "solid_g": 0.1393
+   },
+   "outcome": "success",
+   "success": true,
+   "steps": 2006,
+   "seconds": 394.5,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "spec": {
+    "attempt": 54,
+    "seed": 1054,
+    "syringe": "1mL",
+    "solid_id": 3,
+    "solid_g": 0.2008
+   },
+   "outcome": "env_terminated[put_back]: forbidden contact: left_grip_base#49|syringe_thumb, 0.054 mm",
+   "success": false,
+   "steps": 3033,
+   "seconds": 345.8
+  },
+  {
+   "spec": {
+    "attempt": 48,
+    "seed": 1048,
+    "syringe": "1mL",
+    "solid_id": 1,
+    "solid_g": 0.1052
+   },
+   "outcome": "success",
+   "success": true,
+   "steps": 3428,
+   "seconds": 623.8,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "spec": {
+    "attempt": 57,
+    "seed": 1057,
+    "syringe": "1mL",
+    "solid_id": 4,
+    "solid_g": 0.1216
+   },
+   "outcome": "env_terminated[put_back]: forbidden contact: left_grip_wrist_mount|syringe_thumb, 0.051 mm",
+   "success": false,
+   "steps": 2961,
+   "seconds": 301.8
+  },
+  {
+   "spec": {
+    "attempt": 51,
+    "seed": 1051,
+    "syringe": "1mL",
+    "solid_id": 2,
+    "solid_g": 0.15
+   },
+   "outcome": "success",
+   "success": true,
+   "steps": 3260,
+   "seconds": 562.6,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "spec": {
+    "attempt": 56,
+    "seed": 1056,
+    "syringe": "5mL",
+    "solid_id": 3,
+    "solid_g": 0.1176
+   },
+   "outcome": "success",
+   "success": true,
+   "steps": 1959,
+   "seconds": 329.4,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "spec": {
+    "attempt": 55,
+    "seed": 1055,
+    "syringe": "3mL",
+    "solid_id": 3,
+    "solid_g": 0.1819
+   },
+   "outcome": "success",
+   "success": true,
+   "steps": 2316,
+   "seconds": 377.6,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  },
+  {
+   "spec": {
+    "attempt": 59,
+    "seed": 1059,
+    "syringe": "5mL",
+    "solid_id": 4,
+    "solid_g": 0.1615
+   },
+   "outcome": "env_terminated[screw_cap]: forbidden contact: left_grip_right_coupler#53|syringe_thumb, 0.181 mm",
+   "success": false,
+   "steps": 1105,
+   "seconds": 76.7
+  },
+  {
+   "spec": {
+    "attempt": 58,
+    "seed": 1058,
+    "syringe": "3mL",
+    "solid_id": 4,
+    "solid_g": 0.074
+   },
+   "outcome": "success",
+   "success": true,
+   "steps": 2210,
+   "seconds": 263.2,
+   "replay": {
+    "passed": true,
+    "max_qpos_diff": 0.0,
+    "success": true
+   }
+  }
+ ],
+ "held_out": {
+  "syringes": [
+   "2mL"
+  ],
+  "solid_ids": [
+   5
+  ]
+ },
+ "image_size": 64,
+ "notes": "Training distribution only. Images stored once per step (obs); next_obs holds proprio/lowdim, final_obs the last image frame.",
+ "episode_count": 30
+}
