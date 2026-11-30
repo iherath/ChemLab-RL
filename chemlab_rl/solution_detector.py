@@ -35,7 +35,7 @@ VIAL_TAU = 40.0                    # colour distance from the backdrop: vial pix
 MEDIAN_K = 9
 RESID_TAU = 12.0
 CLEAR_MAX_PX = 8
-ERODE_PX = 4
+ERODE_PX = 7                       # also drops the liquid-surface/wall corners at the ROI sides
 
 
 @dataclass

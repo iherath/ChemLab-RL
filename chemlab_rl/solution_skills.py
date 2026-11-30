@@ -1022,6 +1022,8 @@ def run_expert(env: SolutionPrepEnv, *, seed: int, syringe: str, solid_id: int, 
         outcome = f"skill_failed[{stage}]: {e}"
     except EpisodeFinished as e:
         outcome = "success" if str(e) == "success" else f"env_terminated[{stage}]: {e}"
+    finally:
+        x.detector.renderer.close()          # one 896 px GL context per episode otherwise
     info = env.info()
     return dict(outcome=outcome, success=bool(info["success"]), stage=stage, info=info,
                 rows=x.bridge.rows, params=params, log=x.log, steps=env.steps, looks=x.looks)

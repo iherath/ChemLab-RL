@@ -603,3 +603,61 @@ it up in the grip until a gripper pad meets a roller or the collar. Options:
 - release the vial a few mm above the seat and let the clamp guide it in;
 - relax `_vial_resting` (2 mm) if the clamp's resting height is acceptable.
 No episode has reached `success` yet; no batch has run.
+
+## BC data: `data/teleop/solution_prep_v1` (2026-11-30)
+
+**Seating fixed.** The clamp rollers are on the jaw axis (±x), small and low (R 5 mm, axis 6 mm
+above the platform, reach 1 mm, k 550 N/m): forces along the jaw line cannot rock the gripped vial.
+The vial grip surface is a **capsule** (rounded ends: a cylinder's end faces produced spurious
+~8 mm pad "penetrations") seen only by the left pads. Shadow map 8192 (stair-stepped shadow
+edges on the light mat read as grain specks). Detector ROI erosion 7 px (liquid-surface corners).
+24-episode batch (4 sizes × seeds 0–5): **14/24** succeed, 12/18 on the training sizes. The
+remaining failures are mostly finger/wrist links clipping the parked syringe's thumb press
+(seeds 1 and 3 layouts) and the known 2 mL wrist/balance contact.
+
+**Collector** `scripts/collect_solution_prep.py` (parallel). It samples the training
+distribution (syringes 1/3/5 mL, solids 0–4, 0.05–0.25 g; 2 mL and solid 5 held out) and runs
+the expert with images. It keeps an episode only if it succeeded **and** the replay gate passes:
+recorded actions replayed from the same reset in a fresh env reproduce the final state exactly
+(max |Δqpos| < 1e-9) and every subgoal bit. Failed attempts are discarded and logged in the
+manifest. No per-skill retry yet; whole-episode resampling only.
+
+**Format** (`solution_prep_shards_v1`, mirrors `vial_hdf_shards_v1`): one demo per
+`shards/demo_XXX.hdf5` (< 95 MiB, ~60 MiB each), `manifest.json` (sha256, bytes, spec, replay
+result, every attempt's outcome).
+- `obs/`: pre-action proprio (14), lowdim (16), `top1`/`left_wrist`/`right_wrist` 64×64 RGB, and
+  `inspect` 96×160 RGB (a fixed crop of the 448 px inspection camera; vial ~75 px wide, grains
+  3–4 px).
+- `next_obs/`: proprio and lowdim only. Image next_obs = `obs` of the next row; the last frame is
+  in `final_obs/`.
+- `actions` (T,17): 14 joint/gripper targets + shake (amplitude rad, Hz, axis °); `rewards`,
+  `dones`, `timeouts`, `subgoal_dones` (T,4).
+- `physics/`: qpos, qvel, liquid/grain/shake-hold state per step (hidden, not inputs).
+- attrs: seed, spec, expert params, skill log, the expert's camera looks (with the hidden
+  undissolved fraction as audit metadata), contact audit, non-contact constraints used.
+
+**Audit** `scripts/audit_solution_dataset.py <root> --sheet <png>`: sha256, success, ordered and
+latched subgoals, liquid tolerances, < 1 % undissolved, penetration ≤ 1 mm, full substep audit, two
+clear looks at the stop, replay gate.
+
+**Not yet compatible with `vla_bc.py`.** Its `scrape_v2` loader expects 14-D actions and the
+`scrape_v2` schema; it needs a `solution_prep_v3` branch (17-D actions, 4 cameras incl. the
+96×160 inspect crop, done vector of 4).
+
+### Pilot result (30 demos, 2026-11-30)
+
+`collect_solution_prep.py --n 30 --max-attempts 60 --workers 8`: **30 kept of 60 attempts**. All 30
+successes passed the replay gate. The audit passes on 30/30. By syringe: 10 × 1 mL, 12 × 3 mL,
+8 × 5 mL. By solid: 0: 8, 1: 8, 2: 4, 3: 5, 4: 5. Length 1923–3719 steps (mean 2704). Final vial
+2.991–3.007 mL, max penetration 0.86 mm, 182–640 shake steps, 8–25 camera looks. Shards 39–77 MiB
+(1.66 GB). Contact sheet: `docs/figures/solution_prep_v1_inspect.png` (inspection crop during the
+shake loop).
+
+Caveats:
+- **Backdrop choice never varied:** the dark half won in all 30 (the median-residual score is
+  higher on dark for every solid colour). The "choose the contrasting half" behaviour is in the
+  data as a look at both halves, but the outcome is constant.
+- **Selection bias:** 30 rejected attempts are almost all fingers/finger links/wrist mount
+  clipping the parked syringe's thumb press (capping and put-back) in layouts where the rack sits
+  close to the stand. Those layouts are under-represented.
+- 50 % yield; ~6–15 min per attempt with images on 8 workers (~75 min for the pilot).

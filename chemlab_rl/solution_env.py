@@ -46,6 +46,10 @@ from chemlab_rl.solution_state import (HELD_OUT_SOLID, HELD_OUT_SYRINGE, SOLIDS,
 CONTROL_HZ = 10
 VIAL_LIQUID_ALPHA = 0.18
 CAMERAS = {"top1": "top1", "left_wrist": "left_grip_wrist", "right_wrist": "right_grip_wrist", "inspect": "inspect"}
+INSPECT_RENDER = 448                 # the inspect view is a fixed crop of a 448 px render: in a
+INSPECT_CROP = (160, 96)             # (W, H) window over both inspection spots and the vial floor
+                                     # the vial is ~75 px wide there (~37 px in a full 224 frame), so
+                                     # settled grains (3-4 px) stay visible to the policy
 SCHEMA_VERSION = "solution_prep_v3"   # v3: 17-D actions (shake command), 4th camera "inspect"
 SUBGOALS = ("loaded", "dispensed", "capped", "homogeneous")
 TRAIN_SYRINGES = tuple(k for k in SYRINGES if k != HELD_OUT_SYRINGE)
@@ -115,7 +119,9 @@ class SolutionPrepEnv(gym.Env):
         spaces = {"proprio": gym.spaces.Box(-np.inf, np.inf, (14,), np.float32),
                   "lowdim": gym.spaces.Box(-np.inf, np.inf, (16,), np.float32)}
         if self.images:
-            spaces.update({k: gym.spaces.Box(0, 255, (image_size, image_size, 3), np.uint8) for k in CAMERAS})
+            spaces.update({k: gym.spaces.Box(0, 255, (image_size, image_size, 3), np.uint8) for k in CAMERAS
+                           if k != "inspect"})
+            spaces["inspect"] = gym.spaces.Box(0, 255, (INSPECT_CROP[1], INSPECT_CROP[0], 3), np.uint8)
         self.observation_space = gym.spaces.Dict(spaces)
         self._grasp_force = np.zeros(6)
         self._finished = True
@@ -598,10 +604,34 @@ class SolutionPrepEnv(gym.Env):
         if self.images:
             if self._renderer is None:
                 self._renderer = self.mj.Renderer(self.model, self.image_size, self.image_size)
+                self._inspect_renderer = self.mj.Renderer(self.model, INSPECT_RENDER, INSPECT_RENDER)
+                self._inspect_window = self._inspect_crop_window()
             for role, cam in CAMERAS.items():
+                if role == "inspect":
+                    continue
                 self._renderer.update_scene(d, camera=cam, scene_option=self._render_option)
                 out[role] = self._renderer.render().copy()
+            self._inspect_renderer.update_scene(d, camera=CAMERAS["inspect"], scene_option=self._render_option)
+            y0, x0 = self._inspect_window
+            out["inspect"] = self._inspect_renderer.render()[y0:y0 + INSPECT_CROP[1], x0:x0 + INSPECT_CROP[0]].copy()
         return out
+
+    def _inspect_crop_window(self) -> tuple[int, int]:
+        """Fixed crop (top-left y, x) of the inspect render centred on both spots' vial floors."""
+        from chemlab_rl.solution_scene import inspect_spot
+        m, d = self.model, self.data
+        cid = m.camera(CAMERAS["inspect"]).id
+        self.mj.mj_forward(m, d)
+        c, R = d.cam_xpos[cid], d.cam_xmat[cid].reshape(3, 3)
+        f = (INSPECT_RENDER / 2) / np.tan(np.deg2rad(m.cam_fovy[cid]) / 2)
+        pts = np.array([inspect_spot(h) + [0, 0, z] for h in ("dark", "light") for z in (0.0, 0.03)])
+        q = (pts - c) @ R
+        u = INSPECT_RENDER / 2 + f * q[:, 0] / -q[:, 2]
+        v = INSPECT_RENDER / 2 - f * q[:, 1] / -q[:, 2]
+        cx, cy = float(u.mean()), float(v.max() - 0.35 * INSPECT_CROP[1])
+        x0 = int(np.clip(round(cx - INSPECT_CROP[0] / 2), 0, INSPECT_RENDER - INSPECT_CROP[0]))
+        y0 = int(np.clip(round(cy - INSPECT_CROP[1] / 2), 0, INSPECT_RENDER - INSPECT_CROP[1]))
+        return y0, x0
 
     def info(self) -> dict:
         liq = self.liquid

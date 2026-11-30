@@ -68,13 +68,14 @@ THREAD_TURNS = 1.0                 # rim contact -> tight
 THREAD_FRICTION = (0.004, 0.03)    # N*m hinge friction: free-running -> last 60 deg (tightening)
 # Spring clamp in the vial stand (anti-rotation while ONE hand screws the cap): two rubber
 # pads at +-x on spring-loaded slides squeeze the vial body. Holding torque ~ 2 mu F r.
-CLAMP_PAD_R = 0.009                # roller-like capsule radius: the vial's bottom edge meets it at
-                                   # ~50 deg (sin = 1 - reach/R), past the friction angle of mu 1.2,
+CLAMP_PAD_R = 0.005                # roller-like capsule radius: the vial's bottom edge meets it at
+                                   # ~53 deg (sin = 1 - reach/R), past the friction angle of mu 1.2,
                                    # so inserting the vial wedges the pads apart (3 mm pads jammed)
 CLAMP_PAD_HALF = 0.006             # capsule half-length (tangential)
-CLAMP_Z = 0.010                    # pad axis above the platform top (top 19 mm: under the fingers)
+CLAMP_Z = 0.006                    # pad axis above the platform top (top 11 mm: ~11 mm under the
+                                   # body grip's fingertips, which press along the same x axis)
 CLAMP_REACH = 0.0010               # pad intrudes this far into the vial radius at its stop
-CLAMP_K = 400.0                    # N/m
+CLAMP_K = 550.0                    # N/m (~0.055 N m holding torque; 400 left caps at 352 deg)
 CLAMP_PRELOAD = 0.002              # m of spring pre-compression at the stop
 CLAMP_MU = 1.2
 
@@ -245,25 +246,26 @@ def add_vial_stand(spec, xy, name: str = "vial_stand") -> None:
 
 
 def add_clamp(st) -> None:
-    """Two spring-loaded rubber pads (+-y: the body grip's pads go at +-x) on slides that
+    """Two spring-loaded rubber pads at +-x, the same axis the body grip's pads press along:
+    pushes across the jaw line rocked the gripped vial (17 deg) on insertion. On slides that
     retract outward. At the stop each
     pad reaches CLAMP_REACH inside the 14 mm vial radius, so a seated vial pushes them back
     ~2 mm against CLAMP_K with CLAMP_PRELOAD: ~3 N per pad, ~0.1 N m of holding torque."""
     import mujoco as mj
     c = 0.014 - CLAMP_REACH + CLAMP_PAD_R                 # pad axis radius at the stop
-    for k, sy in enumerate((1.0, -1.0)):
-        b = st.add_body(name=f"vial_clamp_{k}", pos=[0, sy * c, STAND_H + CLAMP_Z])
-        b.add_joint(name=f"vial_clamp_{k}_slide", type=mj.mjtJoint.mjJNT_SLIDE, axis=[0, sy, 0],
+    for k, sx in enumerate((1.0, -1.0)):
+        b = st.add_body(name=f"vial_clamp_{k}", pos=[sx * c, 0, STAND_H + CLAMP_Z])
+        b.add_joint(name=f"vial_clamp_{k}_slide", type=mj.mjtJoint.mjJNT_SLIDE, axis=[sx, 0, 0],
                     range=[0.0, 0.010], limited=True, stiffness=CLAMP_K, springref=-CLAMP_PRELOAD,
                     damping=4.0, armature=0.01)
         g = b.add_geom(name=f"vial_clamp_pad_{k}", type=mj.mjtGeom.mjGEOM_CAPSULE,
-                       size=[CLAMP_PAD_R, CLAMP_PAD_HALF, 0], quat=[0.7071068, 0, 0.7071068, 0],
+                       size=[CLAMP_PAD_R, CLAMP_PAD_HALF, 0], quat=[0.7071068, 0.7071068, 0, 0],
                        rgba=[0.12, 0.12, 0.12, 1], mass=0.03, friction=[CLAMP_MU, 0.02, 0.0001],
                        condim=4, priority=3, solref=[0.004, 1],
                        solimp=[0.99, 0.9999, 0.001, 0.5, 2])   # stiff: light pads, mass-scaled contacts
         # spring housing (cosmetic, part of the stand)
-        _box(st, f"vial_clamp_housing_{k}", [0.008, 0.004, 0.005],
-             [0, sy * (c + CLAMP_PAD_R + 0.004), STAND_H + CLAMP_Z], [0.3, 0.3, 0.32, 1])
+        _box(st, f"vial_clamp_housing_{k}", [0.004, 0.008, 0.004],
+             [sx * (c + CLAMP_PAD_R + 0.004), 0, STAND_H + CLAMP_Z], [0.3, 0.3, 0.32, 1])
 
 
 def add_cap(spec, xy) -> None:
@@ -281,7 +283,10 @@ def add_fill_visuals(spec) -> None:
 
 
 GRIP_BIT = 4                       # collision bit shared by gripper pads and the vial grip surface
-GRIP_R, GRIP_Z0, GRIP_HALF = 0.0145, 0.015, 0.0175   # vial grip cylinder: r, bottom, half height
+GRIP_R, GRIP_Z0, GRIP_HALF = 0.0145, 0.012, 0.0165   # vial grip CAPSULE: r, start and half length
+                                   # of the straight part (12-45 mm). Rounded ends: a cylinder's end
+                                   # faces gave spurious 8 mm pad "penetrations"; at the rim (57 mm)
+                                   # it is ~8 mm wide, so it never touches pads on the 27 mm cap
 
 
 def build_spec(syringe: SyringeGeom, layout: dict | None = None):
@@ -308,7 +313,7 @@ def build_spec(syringe: SyringeGeom, layout: dict | None = None):
     # body, on collision bit 4 that ONLY the gripper pads see (the needle, grains, stand and
     # clamp still meet the hollow slab shell).
     vb = spec.body("vial_a")
-    gc = vb.add_geom(name="vial_a_grip", type=mj.mjtGeom.mjGEOM_CYLINDER, size=[GRIP_R, GRIP_HALF, 0],
+    gc = vb.add_geom(name="vial_a_grip", type=mj.mjtGeom.mjGEOM_CAPSULE, size=[GRIP_R, GRIP_HALF, 0],
                      pos=[0, 0, GRIP_Z0 + GRIP_HALF], rgba=[0, 0, 0, 0], mass=0, priority=2, condim=4,
                      friction=[1.0, 0.01, 0.0001], solref=[0.004, 1.0], solimp=[0.95, 0.99, 0.001, 0.5, 2.0])
     gc.contype, gc.conaffinity, gc.group = GRIP_BIT, 0, 5
@@ -328,6 +333,9 @@ def build_spec(syringe: SyringeGeom, layout: dict | None = None):
     # the 12 m scene extent (default 0.01 -> 12.5 cm would clip the vial), and the detector
     # renders the wrist camera at its native 896 px.
     spec.visual.map.znear = 0.002
+    # Sharper shadow map: the default left stair-stepped shadow edges on the light mat behind
+    # the vial, whose corners read as grain specks to the detector (~27 px when clear).
+    spec.visual.quality.shadowsize = 8192
     # Friction-cone softness: Leo's parent spec keeps impratio 1 over the Robotiq model's 10
     # (an attach-conflict warning). At 1, a vial hanging from a cap pinch creeps ~2 deg/s
     # about the jaw axis and slips out in ~10 s; at 10 it holds (1.3 deg, stable).
@@ -336,8 +344,8 @@ def build_spec(syringe: SyringeGeom, layout: dict | None = None):
     spec.visual.global_.offheight = max(spec.visual.global_.offheight, 1024)
     from chemlab_rl.solution_grains import add_grains
     add_grains(spec, VIAL_FLOOR, VIAL_H)
-    for g in _all_geoms(spec):                 # gripper pads also see the vial grip surface
-        if "_grip_" in (g.name or "") and "_pad" in (g.name or ""):
+    for g in _all_geoms(spec):                 # the LEFT pads also see the vial grip surface
+        if (g.name or "").startswith("left_grip_") and "_pad" in (g.name or ""):
             g.conaffinity = int(g.conaffinity) | GRIP_BIT
     return spec
 
